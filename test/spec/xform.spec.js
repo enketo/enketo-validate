@@ -10,6 +10,24 @@ const arrContains = ( arr, reg ) => arr.some( item => item.search( reg ) !== -1 
 
 describe( 'XForm', () => {
 
+    describe( 'range attributes', () => {
+        const rangeForm = attributes => loadXForm( 'model-only.xml' )
+            .replace( '</model>', '<bind nodeset="/data/a" type="decimal"/></model>' )
+            .replace( '</h:body>', `<range ref="/data/a" ${attributes}><label>Rating</label></range></h:body>` );
+
+        it( 'accepts zero, negative and decimal values', async() => {
+            const result = await validator.validate( rangeForm( 'start="-1" end="0" step="0.5"' ) );
+            expect( result.errors ).to.be.empty;
+        } );
+
+        it( 'reports missing, empty and non-numeric values', async() => {
+            const result = await validator.validate( rangeForm( 'end=" " step="1x"' ) );
+            for ( const attribute of [ 'start', 'end', 'step' ] ) {
+                expect( result.errors ).to.include( `Range "a" requires a numeric "${attribute}" attribute.` );
+            }
+        } );
+    } );
+
     describe( 'that is valid', () => {
         const xf = loadXForm( 'model-only.xml' );
         it( 'returns duration', async() => {

@@ -96,6 +96,7 @@ In it's current iteration, the validator does the following:
 * It checks if appearance values are supported or deprecated for that type of question.
 * It checks for each `<bind>` whether the `relevant`, `constraint`, `calculate`, and `required` expressions are supported and valid\* XPath.
 * It checks whether required `<label>` elements exist.
+* It checks that each `<range>` control has numeric `start`, `end`, and `step` attributes.
 * It checks for duplicate question or group names.
 * It checks for nested repeats.
 * It checks for form controls that have a calculation but are not set as readonly.

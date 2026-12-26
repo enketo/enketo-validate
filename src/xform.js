@@ -370,6 +370,14 @@ class XForm {
                 const nodeName = this._nodeName( control,'ref' ) || '?';
                 errors.push( `Question "${nodeName}" has no label.` );
             }
+            if ( control.localName === 'range' && control.namespaceURI === this.NAMESPACES[ '' ] ) {
+                const nodeName = this._nodeName( control, 'ref' ) || '?';
+                for ( const attribute of [ 'start', 'end', 'step' ] ) {
+                    if ( !utils.isNumber( control.getAttribute( attribute ) ) ) {
+                        errors.push( `Range "${nodeName}" requires a numeric "${attribute}" attribute.` );
+                    }
+                }
+            }
         } );
 
         this.items.forEach( item => {
